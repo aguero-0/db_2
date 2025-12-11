@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTGAME - <%= problem.title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>INTGAME</h1>
+            <p class="subtitle">Intelligence Game - OSINT Challenge</p>
+        </header>
+
+        <nav>
+            <a href="/home">홈</a>
+            <a href="/problems">문제</a>
+            <a href="/ranking">랭킹</a>
+            <a href="/auth/logout">로그아웃</a>
+        </nav>
+
+        <div class="content">
+            <div class="problem-detail">
+                <h2><%= problem.title %></h2>
+                <p class="problem-points-badge"><%= problem.points %> 점</p>
+
+                <% if (isSolved) { %>
+                    <div class="alert alert-success">
+                        ✓ 이미 해결한 문제입니다!
+                    </div>
+                <% } %>
+
+                <div class="problem-content">
+                    <%- include(`problems/osint-${problem.id}.ejs`) %>
+                </div>
+
+                <% if (!isSolved) { %>
+                    <form action="/problems/<%= problem.id %>/submit" method="POST" class="answer-form">
+                        <div class="form-group">
+                            <label for="answer">정답 입력</label>
+                            <input type="text" id="answer" name="answer" required placeholder="정답을 입력하세요">
+                        </div>
+                        <button type="submit" class="btn btn-primary">제출</button>
+                    </form>
+                <% } %>
+
+                <a href="/problems" class="btn btn-secondary">문제 목록으로</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

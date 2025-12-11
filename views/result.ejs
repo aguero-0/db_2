@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTGAME - Result</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>INTGAME</h1>
+            <p class="subtitle">Intelligence Game - OSINT Challenge</p>
+        </header>
+
+        <nav>
+            <a href="/home">홈</a>
+            <a href="/problems">문제</a>
+            <a href="/ranking">랭킹</a>
+            <a href="/auth/logout">로그아웃</a>
+        </nav>
+
+        <div class="content">
+            <div class="result-container">
+                <% if (success) { %>
+                    <div class="result-box success">
+                        <h2>🎉 정답입니다!</h2>
+                        <p class="result-message"><%= message %></p>
+                        <p class="points-earned">+ <%= points %> 점 획득!</p>
+                    </div>
+                <% } else { %>
+                    <div class="result-box failure">
+                        <h2>❌ <%= message %></h2>
+                    </div>
+                <% } %>
+
+                <div class="button-group">
+                    <a href="/problems" class="btn btn-primary">문제 목록으로</a>
+                    <a href="/ranking" class="btn btn-secondary">랭킹 보기</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

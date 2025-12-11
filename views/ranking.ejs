@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTGAME - Ranking</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>INTGAME</h1>
+            <p class="subtitle">Intelligence Game - OSINT Challenge</p>
+        </header>
+
+        <nav>
+            <a href="/home">홈</a>
+            <a href="/problems">문제</a>
+            <a href="/ranking">랭킹</a>
+            <a href="/auth/logout">로그아웃</a>
+        </nav>
+
+        <div class="content">
+            <h2>랭킹</h2>
+
+            <div class="ranking-list">
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>순위</th>
+                            <th>사용자</th>
+                            <th>점수</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (rankings.length === 0) { %>
+                            <tr>
+                                <td colspan="3" class="no-data">아직 랭킹 데이터가 없습니다.</td>
+                            </tr>
+                        <% } else { %>
+                            <% rankings.forEach((rank, index) => { %>
+                                <tr class="<%= rank.username === user.username ? 'current-user' : '' %>">
+                                    <td class="rank-number">
+                                        <% if (index === 0) { %>
+                                            🥇
+                                        <% } else if (index === 1) { %>
+                                            🥈
+                                        <% } else if (index === 2) { %>
+                                            🥉
+                                        <% } else { %>
+                                            <%= index + 1 %>
+                                        <% } %>
+                                    </td>
+                                    <td><%= rank.username %></td>
+                                    <td class="score"><%= rank.score %> 점</td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="/problems" class="btn btn-primary">문제 풀기</a>
+        </div>
+    </div>
+</body>
+</html>

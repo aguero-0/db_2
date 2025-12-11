@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You've Been Fooled</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #ff0000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            border: 3px solid #ff0000;
+            max-width: 800px;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(255, 0, 0, 0.9);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .ascii-art {
+            font-size: 0.6em;
+            line-height: 1.2;
+            margin: 30px 0;
+            color: #ff0000;
+        }
+
+        .message {
+            font-size: 1.2em;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .glitch {
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            50% { transform: translateX(3px); }
+            75% { transform: translateX(-3px); }
+        }
+
+        .warning {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        /* Hidden flag in comment */
+        /* 
+           Well done, detective!
+           You've found the hidden clue.
+           The answer you seek is: matrix
+        */
+
+        /* Hidden element with flag */
+        .hidden-flag {
+            display: none;
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .ascii-art {
+                font-size: 0.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="glitch">⚠️ PHISHING DETECTED ⚠️</h1>
+
+        <pre class="ascii-art">
+                       _.--""-._
+  .                 ."         ".
+ / \    ,^.         /   O   O   \
+/   \  /   \       :            :
+|    \/     |      |  (_______)  |
+|     /\    |      |              |
+|    /  \   |       \            /
+ \  /    \  /        `.        .'
+  \/      \/           `------'
+        </pre>
+
+        <div class="message">
+            <p>&gt; 경고: 당신은 피싱 페이지에 접속했습니다!</p>
+            <p>&gt; 이 페이지는 의도적으로 만들어진 함정입니다.</p>
+            <p>&gt; 그러나... 모든 함정에는 탈출구가 있습니다.</p>
+        </div>
+
+        <div class="warning">
+            <p>🔍 진짜 정보 수집 전문가라면...</p>
+            <p>이 페이지의 숨겨진 정보를 찾을 수 있을 것입니다.</p>
+            <p>Hint: F12를 눌러보세요.</p>
+        </div>
+
+        <!-- Hidden flag element -->
+        <div class="hidden-flag" id="secret-data" data-flag="matrix">
+            Congratulations! You found the secret: matrix
+        </div>
+    </div>
+
+    <script>
+        // Console message for curious investigators
+        console.log('%c🔍 OSINT Detective Mode Activated', 'color: #ff0000; font-size: 20px; font-weight: bold;');
+        console.log('%cYou are looking in the right place...', 'color: #00ff00; font-size: 14px;');
+        console.log('%cCheck the HTML source code carefully.', 'color: #00ff00; font-size: 14px;');
+        console.log('%cThe answer is hidden in the comments or hidden elements.', 'color: #00ff00; font-size: 14px;');
+        
+        // Add some misdirection
+        const fakeCodes = ['c0d3', 'h4ck3r', 'cyb3r', 'n3tw0rk'];
+        console.log('%cFake codes (not the answer):', 'color: #ffaa00;');
+        fakeCodes.forEach(code => console.log(`  - ${code}`));
+    </script>
+</body>
+</html>
